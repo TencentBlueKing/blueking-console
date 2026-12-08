@@ -22,7 +22,8 @@ context_processor for common(setting)
 """
 
 from django.conf import settings
-from django.utils import timezone
+from django.utils import timezone, translation
+from django.utils.translation import gettext
 
 
 def site_settings(request):
@@ -43,6 +44,7 @@ def site_settings(request):
         "BK_PAAS3_URL": settings.BK_PAAS3_URL,
         "BK_USER_APP_CODE": settings.BK_USER_APP_CODE,
         "BK_IAM_APP_CODE": settings.BK_IAM_APP_CODE,
+        "BK_IAM_APP_NAME": _bk_iam_app_name(),
         "BK_DOCS_URL_PREFIX": settings.BK_DOCS_URL_PREFIX,
         "IS_BK_NOTICE_ENABLED": settings.IS_BK_NOTICE_ENABLED,
         # 产品 title/footer/name/logo 等资源自定义配置的路径
@@ -52,3 +54,16 @@ def site_settings(request):
         # 用户管理 web 端 API 地址
         "BK_USER_WEB_API_URL": settings.BK_API_URL_TMPL.format(api_name="bk-user-web"),
     }
+
+
+def _bk_iam_app_name():
+    """按当前语言返回权限中心 Dock 名称，未配置时返回空字符串，由模板使用默认文案"""
+    language = translation.get_language() or ""
+    if language == "en" and settings.BK_IAM_APP_NAME_EN:
+        return settings.BK_IAM_APP_NAME_EN
+    if settings.BK_IAM_APP_NAME:
+        # 自定义名称若已收录在翻译目录（如“权限中心”）则随语言切换，否则保持原文
+        if language == "en":
+            return gettext(settings.BK_IAM_APP_NAME)
+        return settings.BK_IAM_APP_NAME
+    return ""
