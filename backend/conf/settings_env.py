@@ -138,6 +138,10 @@ BK_USER_APP_CODE = env.str("BK_USER_APP_CODE", "bk_usermgr")
 BK_USER_URL = env.str("BK_USER_URL", "")
 # 权限中心使用的 bk_app_code
 BK_IAM_APP_CODE = env.str("BK_IAM_APP_CODE", "bk_iam")
+# 权限中心展示名称。未配置时中文默认“权限中心”、英文默认“IAM”
+# 自定义文案不在翻译目录中，英文环境需单独配置 BK_IAM_APP_NAME_EN，否则仍展示中文名称
+BK_IAM_APP_NAME = env.str("BK_IAM_APP_NAME", "")
+BK_IAM_APP_NAME_EN = env.str("BK_IAM_APP_NAME_EN", "")
 
 # 证书服务
 IS_CERTIFICATE_SVC_ENABLED = env.bool("BK_PAAS_CONSOLE_IS_CERTIFICATE_SVC_ENABLED", False)

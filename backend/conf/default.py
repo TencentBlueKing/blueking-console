@@ -168,7 +168,7 @@ STATIC_ROOT = os.path.join(PROJECT_ROOT, "static_files")
 STATICFILES_DIRS = (os.path.join(PROJECT_ROOT, "static"),)
 
 
-STATIC_VERSION = "0.3.1"
+STATIC_VERSION = "0.3.3"
 
 MEDIA_ROOT = os.path.join(PROJECT_ROOT, "media")
 MEDIA_URL = "/media/"
@@ -279,6 +279,10 @@ BK_USER_APP_CODE = "bk_user_manage"
 BK_USER_URL = ""
 # 权限中心使用的 bk_app_code
 BK_IAM_APP_CODE = "bk_iam"
+# 权限中心展示名称。未配置时中文默认“权限中心”、英文默认“IAM”
+# 自定义文案不在翻译目录中，英文环境需单独配置 BK_IAM_APP_NAME_EN，否则仍展示中文名称
+BK_IAM_APP_NAME = ""
+BK_IAM_APP_NAME_EN = ""
 
 # 是否展示产品版本信息
 IS_BK_SUITE_ENABLED = True

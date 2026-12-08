@@ -108,9 +108,14 @@
                                 <div><img src="{{STATIC_URL}}img/shortcut/tool_app/developer.png?v=1" title="{% trans '开发者中心' %}" alt="{% trans '开发者中心' %}"></div>
                                 <span>{% trans '开发者中心' %}</span>
                             </li>
-                            <li class="appbtn_dock" id="bk_iam">
+                            <li class="appbtn_dock" id="bk_iam" title="{% if BK_IAM_APP_NAME %}{{ BK_IAM_APP_NAME }}{% else %}{% trans '权限中心' %}{% endif %}">
+                                {% if BK_IAM_APP_NAME %}
+                                <div><img src="{{STATIC_URL}}img/shortcut/tool_app/bk_iam.png" title="{{ BK_IAM_APP_NAME }}" alt="{{ BK_IAM_APP_NAME }}"></div>
+                                <span title="{{ BK_IAM_APP_NAME }}">{{ BK_IAM_APP_NAME }}</span>
+                                {% else %}
                                 <div><img src="{{STATIC_URL}}img/shortcut/tool_app/bk_iam.png" title="{% trans '权限中心' %}" alt="{% trans '权限中心' %}"></div>
-                                <span>{% trans '权限中心' %}</span>
+                                <span title="{% trans '权限中心' %}">{% trans '权限中心' %}</span>
+                                {% endif %}
                             </li>
                         </div>
                         <!-- 系统应用  end-->

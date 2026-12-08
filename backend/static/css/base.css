@@ -262,6 +262,12 @@ input{-moz-user-select:text;-webkit-user-select:text;user-select:text}
 #dock-container .appbtn_dock:hover{background:url(../img/base_ui/desk_sprite.png) no-repeat -350px -100px}
 #dock-container .appbtn_dock div{margin-top:5px}
 #dock-container .appbtn_dock span {display: inline-block;color: #CCCCCC;max-width: 65px;text-overflow: ellipsis;white-space: nowrap;overflow: hidden;margin-top: 2px;}
+/* 图标下的省略文字保持不动，悬停时用原文旁边再展示 title 里的全称 */
+#dock-container .appbtn_dock:hover{overflow:visible;z-index:5}
+#dock-container .appbtn_dock:hover span[title]::after{content:attr(title);position:absolute;z-index:6;white-space:nowrap;color:#fff;background:rgba(0,0,0,.72);padding:2px 8px;border-radius:4px;line-height:18px;pointer-events:none}
+#dock-container.dock-left .appbtn_dock:hover span[title]::after{left:100%;top:40px;margin-left:4px}
+#dock-container.dock-right .appbtn_dock:hover span[title]::after{right:100%;left:auto;top:40px;margin-right:4px}
+#dock-container.dock-top .appbtn_dock:hover span[title]::after{left:50%;top:100%;margin-top:2px;-webkit-transform:translateX(-50%);transform:translateX(-50%)}
 .dock-applist{position:relative}
 .dock-top .dock-applist{width:476px;height:58px;margin:3px 14px;float:left}
 .dock-left .dock-applist{width:58px;height:476px;margin:14px 11px;float:left}
